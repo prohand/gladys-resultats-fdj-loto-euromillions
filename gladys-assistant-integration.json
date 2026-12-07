@@ -8,8 +8,8 @@
     "de": "Neueste Loto- und EuroMillions-Ziehungen, Jackpots, Gewinnquoten und Prüfung Ihres Tipps.",
     "es": "Últimos sorteos de Loto y EuroMillions, botes, premios y comprobación de su boleto."
   },
-  "version": "1.0.0",
-  "docker_image": "ghcr.io/prohand/gladys-resultats-fdj-loto-euromillions:1.0.0",
+  "version": "1.1.0",
+  "docker_image": "ghcr.io/prohand/gladys-resultats-fdj-loto-euromillions:1.1.0",
   "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/prohand/gladys-resultats-fdj-loto-euromillions/main/cover.png",
   "categories": ["leisure"],
