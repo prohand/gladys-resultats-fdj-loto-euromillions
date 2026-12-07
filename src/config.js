@@ -13,33 +13,42 @@
 // Defaults: they MUST stay consistent with the `default` values declared in the
 // `config_schema` of the manifest.
 export const DEFAULT_CONFIG = {
-  latitude: 48.8566, // Paris
-  longitude: 2.3522,
-  unit: 'celsius', // 'celsius' | 'fahrenheit'
-  // Seconds between two reads of the polled sensors. Gladys polls at most once
-  // a minute: slower intervals are applied by skipping polls (see
-  // createPoller in src/devices/index.js).
-  poll_frequency: 300,
-  // Reserved key (NOT in config_schema): because the manifest declares both
-  // 'local' and 'cloud' in its `transports` field, Gladys shows a standard
-  // "Prefer the local connection" toggle and sends the user's choice here.
-  // Read-only for the integration; defaults to true.
-  GLADYS_PREFER_LOCAL: true,
+  // The user's own grids, checked against every draw (optional, no default in
+  // the manifest: an empty grid means "nothing to check").
+  loto_grid: '',
+  euromillions_grid: '',
+  // Minutes between two reads of the FDJ results. Gladys polls at most once a
+  // minute: slower intervals are applied by skipping polls (see createPoller
+  // in src/devices/index.js). There are a handful of draws a week, so a
+  // half-hour is plenty and spares the FDJ servers.
+  refresh_minutes: 30,
 };
+
+// Bounds of `refresh_minutes`, as declared in the manifest.
+const REFRESH_MINUTES = { min: 10, max: 720 };
 
 /**
  * Merge the user config with the defaults.
  * @param {Record<string, unknown>} raw config returned by the SDK
  */
 export function normalizeConfig(raw = {}) {
+  const refresh = Number(raw.refresh_minutes ?? DEFAULT_CONFIG.refresh_minutes);
   return {
     ...DEFAULT_CONFIG,
     ...raw,
-    // Force the types: config may arrive as strings from a form.
-    latitude: Number(raw.latitude ?? DEFAULT_CONFIG.latitude),
-    longitude: Number(raw.longitude ?? DEFAULT_CONFIG.longitude),
-    poll_frequency: Number(raw.poll_frequency ?? DEFAULT_CONFIG.poll_frequency),
-    // The preference is a boolean; anything but an explicit false means true.
-    GLADYS_PREFER_LOCAL: raw.GLADYS_PREFER_LOCAL !== false,
+    loto_grid: String(raw.loto_grid ?? '').trim(),
+    euromillions_grid: String(raw.euromillions_grid ?? '').trim(),
+    // Config may arrive as a string from a form, or out of bounds from an
+    // older version: clamp it rather than polling the FDJ every minute.
+    refresh_minutes: Number.isFinite(refresh)
+      ? Math.min(REFRESH_MINUTES.max, Math.max(REFRESH_MINUTES.min, refresh))
+      : DEFAULT_CONFIG.refresh_minutes,
   };
+}
+
+/**
+ * The grid the user typed for a game ('' when none).
+ */
+export function gridTextOf(config, gameKey) {
+  return config[`${gameKey}_grid`] ?? '';
 }

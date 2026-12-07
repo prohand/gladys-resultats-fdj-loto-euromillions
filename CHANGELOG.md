@@ -13,5 +13,19 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Résultats FDJ integration, created from the Gladys JavaScript template.
+- Loto and EuroMillions devices: last draw combination and date, next draw date and jackpot, read from the public FDJ results (no account).
+- Your own Loto and EuroMillions grids in the configuration, checked locally against every draw: prize rank and gain on the devices.
+- Scene triggers "New draw results" and "My grid won", scene actions "Read the FDJ results" and "Check a grid", dashboard widget "FDJ draw results" (last draw, prizes by rank, next jackpot, your grid).
+- "Read the results now" button in the Configuration screen, which also checks the grids you typed.
+- Documentation in English, French, German and Spanish, and a cover image.
+
+### Changed
+
+- `@gladysassistant/integration-sdk` checked at its latest version (0.16.1).
+- The manifest declares the `cloud` transport only and the `FR` country (Gladys 5.3.0 or later).
+
+### Removed
+
+- The template's demonstration devices, weather driver, actions, scene entries and widget.
 
 [Unreleased]: https://github.com/prohand/gladys-resultats-fdj-loto-euromillions/commits/main

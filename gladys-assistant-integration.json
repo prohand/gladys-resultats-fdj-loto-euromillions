@@ -3,177 +3,694 @@
   "type": "device",
   "name": "Résultats FDJ",
   "description": {
-    "en": "Tirages et gains",
-    "fr": "Intégration Résultats FDJ (Loto, EuroMillions) pour Gladys Assistant.",
-    "de": "Résultats FDJ (Loto, EuroMillions)-Integration für Gladys Assistant.",
-    "es": "Integración de Résultats FDJ (Loto, EuroMillions) para Gladys Assistant."
+    "en": "Latest Loto and EuroMillions draws, jackpots and prizes, and a check of your own grid.",
+    "fr": "Derniers tirages Loto et EuroMillions, jackpots, gains par rang et vérification de votre grille.",
+    "de": "Neueste Loto- und EuroMillions-Ziehungen, Jackpots, Gewinnquoten und Prüfung Ihres Tipps.",
+    "es": "Últimos sorteos de Loto y EuroMillions, botes, premios y comprobación de su boleto."
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/prohand/gladys-resultats-fdj-loto-euromillions:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/prohand/gladys-resultats-fdj-loto-euromillions/main/cover.png",
   "categories": ["leisure"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
+  "countries": ["FR"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "The results are read from the public FDJ results, the ones fdj.fr shows: no account, no key. Add the Loto and EuroMillions devices from the Discovery tab, then type your grids below to know what they won.",
+        "fr": "Les résultats sont lus sur les résultats publics de la FDJ, ceux qu'affiche fdj.fr : pas de compte, pas de clé. Ajoutez les appareils Loto et EuroMillions depuis l'onglet Découverte, puis saisissez vos grilles ci-dessous pour savoir ce qu'elles ont gagné.",
+        "de": "Die Ergebnisse stammen aus den öffentlichen FDJ-Ergebnissen, die auch fdj.fr anzeigt: kein Konto, kein Schlüssel. Fügen Sie die Geräte Loto und EuroMillions im Tab Erkennung hinzu und geben Sie unten Ihre Tipps ein, um zu erfahren, was sie gewonnen haben.",
+        "es": "Los resultados se leen de los resultados públicos de la FDJ, los que muestra fdj.fr: sin cuenta ni clave. Añada los dispositivos Loto y EuroMillions desde la pestaña Descubrimiento y escriba sus boletos abajo para saber qué han ganado."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.fdj.fr/jeux-de-tirage/loto/resultats",
+          "label": {
+            "en": "Loto results on fdj.fr",
+            "fr": "Résultats du Loto sur fdj.fr",
+            "de": "Loto-Ergebnisse auf fdj.fr",
+            "es": "Resultados del Loto en fdj.fr"
+          }
+        },
+        {
+          "url": "https://www.fdj.fr/jeux-de-tirage/euromillions-my-million/resultats",
+          "label": {
+            "en": "EuroMillions results on fdj.fr",
+            "fr": "Résultats EuroMillions sur fdj.fr",
+            "de": "EuroMillions-Ergebnisse auf fdj.fr",
+            "es": "Resultados de EuroMillions en fdj.fr"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "loto_grid",
+      "type": "string",
+      "label": {
+        "en": "My Loto grid",
+        "fr": "Ma grille Loto",
+        "de": "Mein Loto-Tipp",
+        "es": "Mi boleto de Loto"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "Optional. 5 numbers from 1 to 49, then \"+\" and the Chance number from 1 to 10.",
+        "fr": "Facultatif. 5 numéros de 1 à 49, puis « + » et le numéro Chance de 1 à 10.",
+        "de": "Optional. 5 Zahlen von 1 bis 49, dann „+“ und die Chance-Zahl von 1 bis 10.",
+        "es": "Opcional. 5 números del 1 al 49, luego «+» y el número Chance del 1 al 10."
+      },
+      "placeholder": {
+        "en": "e.g. 3 5 20 28 31 + 9",
+        "fr": "ex. 3 5 20 28 31 + 9",
+        "de": "z. B. 3 5 20 28 31 + 9",
+        "es": "p. ej. 3 5 20 28 31 + 9"
+      },
+      "required": false
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "euromillions_grid",
+      "type": "string",
+      "label": {
+        "en": "My EuroMillions grid",
+        "fr": "Ma grille EuroMillions",
+        "de": "Mein EuroMillions-Tipp",
+        "es": "Mi boleto de EuroMillions"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "description": {
+        "en": "Optional. 5 numbers from 1 to 50, then \"+\" and 2 stars from 1 to 12.",
+        "fr": "Facultatif. 5 numéros de 1 à 50, puis « + » et 2 étoiles de 1 à 12.",
+        "de": "Optional. 5 Zahlen von 1 bis 50, dann „+“ und 2 Sterne von 1 bis 12.",
+        "es": "Opcional. 5 números del 1 al 50, luego «+» y 2 estrellas del 1 al 12."
+      },
+      "placeholder": {
+        "en": "e.g. 2 10 16 36 50 + 9 10",
+        "fr": "ex. 2 10 16 36 50 + 9 10",
+        "de": "z. B. 2 10 16 36 50 + 9 10",
+        "es": "p. ej. 2 10 16 36 50 + 9 10"
+      },
+      "required": false
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "key": "refresh_minutes",
+      "type": "number",
+      "label": {
+        "en": "Refresh interval (min)",
+        "fr": "Intervalle de rafraîchissement (min)",
+        "de": "Aktualisierungsintervall (Min.)",
+        "es": "Intervalo de actualización (min)"
+      },
+      "description": {
+        "en": "How often the FDJ results are read, in minutes (10 to 720).",
+        "fr": "Fréquence de lecture des résultats FDJ, en minutes (10 à 720).",
+        "de": "Wie oft die FDJ-Ergebnisse gelesen werden, in Minuten (10 bis 720).",
+        "es": "Frecuencia de lectura de los resultados de la FDJ, en minutos (10 a 720)."
+      },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
-    },
-    {
-      "key": "poll_frequency",
-      "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
-      "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
-      },
-      "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": 30,
+      "min": 10,
+      "max": 720
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "check_results",
+      "label": {
+        "en": "Read the results now",
+        "fr": "Lire les résultats maintenant",
+        "de": "Ergebnisse jetzt lesen",
+        "es": "Leer los resultados ahora"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "new_draw",
+      "label": {
+        "en": "New draw results",
+        "fr": "Nouveau tirage",
+        "de": "Neue Ziehung",
+        "es": "Nuevo sorteo"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The numbers of a new Loto or EuroMillions draw are out.",
+        "fr": "Les numéros d'un nouveau tirage Loto ou EuroMillions sont publiés.",
+        "de": "Die Zahlen einer neuen Loto- oder EuroMillions-Ziehung sind veröffentlicht.",
+        "es": "Se han publicado los números de un nuevo sorteo de Loto o EuroMillions."
       },
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
+          "key": "game",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "Games",
+            "fr": "Jeux",
+            "de": "Spiele",
+            "es": "Juegos"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "loto",
+              "label": {
+                "en": "Loto",
+                "fr": "Loto",
+                "de": "Loto",
+                "es": "Loto"
+              }
+            },
+            {
+              "value": "euromillions",
+              "label": {
+                "en": "EuroMillions",
+                "fr": "EuroMillions",
+                "de": "EuroMillions",
+                "es": "EuroMillions"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "game",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Game",
+            "fr": "Jeu",
+            "de": "Spiel",
+            "es": "Juego"
+          }
+        },
+        {
+          "key": "draw_name",
+          "type": "string",
+          "label": {
+            "en": "Draw name",
+            "fr": "Nom du tirage",
+            "de": "Name der Ziehung",
+            "es": "Nombre del sorteo"
+          }
+        },
+        {
+          "key": "draw_date",
+          "type": "string",
+          "label": {
+            "en": "Draw date",
+            "fr": "Date du tirage",
+            "de": "Ziehungsdatum",
+            "es": "Fecha del sorteo"
+          }
+        },
+        {
+          "key": "combination",
+          "type": "string",
+          "label": {
+            "en": "Winning combination",
+            "fr": "Combinaison gagnante",
+            "de": "Gewinnzahlen",
+            "es": "Combinación ganadora"
+          }
+        },
+        {
+          "key": "numbers",
+          "type": "string",
+          "label": {
+            "en": "Numbers",
+            "fr": "Numéros",
+            "de": "Zahlen",
+            "es": "Números"
+          }
+        },
+        {
+          "key": "bonus",
+          "type": "string",
+          "label": {
+            "en": "Chance number or stars",
+            "fr": "Numéro Chance ou étoiles",
+            "de": "Chance-Zahl oder Sterne",
+            "es": "Número Chance o estrellas"
+          }
+        },
+        {
+          "key": "jackpot",
+          "type": "number",
+          "label": {
+            "en": "Jackpot (€)",
+            "fr": "Jackpot (€)",
+            "de": "Jackpot (€)",
+            "es": "Bote (€)"
+          }
+        },
+        {
+          "key": "jackpot_winners",
+          "type": "number",
+          "label": {
+            "en": "Jackpot winners",
+            "fr": "Gagnants du jackpot",
+            "de": "Jackpot-Gewinner",
+            "es": "Ganadores del bote"
+          }
+        }
+      ]
+    },
+    {
+      "key": "grid_won",
+      "label": {
+        "en": "My grid won",
+        "fr": "Ma grille a gagné",
+        "de": "Mein Tipp hat gewonnen",
+        "es": "Mi boleto ha ganado"
+      },
+      "description": {
+        "en": "The grid typed in the configuration won a prize on the last draw.",
+        "fr": "La grille saisie dans la configuration a gagné au dernier tirage.",
+        "de": "Der in der Konfiguration eingegebene Tipp hat bei der letzten Ziehung gewonnen.",
+        "es": "El boleto introducido en la configuración ha ganado en el último sorteo."
+      },
+      "fields": [
+        {
+          "key": "game",
+          "type": "multi_select",
+          "label": {
+            "en": "Games",
+            "fr": "Jeux",
+            "de": "Spiele",
+            "es": "Juegos"
+          },
+          "options": [
+            {
+              "value": "loto",
+              "label": {
+                "en": "Loto",
+                "fr": "Loto",
+                "de": "Loto",
+                "es": "Loto"
+              }
+            },
+            {
+              "value": "euromillions",
+              "label": {
+                "en": "EuroMillions",
+                "fr": "EuroMillions",
+                "de": "EuroMillions",
+                "es": "EuroMillions"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "game",
+          "type": "string",
+          "label": {
+            "en": "Game",
+            "fr": "Jeu",
+            "de": "Spiel",
+            "es": "Juego"
+          }
+        },
+        {
+          "key": "draw_date",
+          "type": "string",
+          "label": {
+            "en": "Draw date",
+            "fr": "Date du tirage",
+            "de": "Ziehungsdatum",
+            "es": "Fecha del sorteo"
+          }
+        },
+        {
+          "key": "combination",
+          "type": "string",
+          "label": {
+            "en": "Winning combination",
+            "fr": "Combinaison gagnante",
+            "de": "Gewinnzahlen",
+            "es": "Combinación ganadora"
+          }
+        },
+        {
+          "key": "rank",
+          "type": "string",
+          "label": {
+            "en": "Prize rank",
+            "fr": "Rang de gain",
+            "de": "Gewinnrang",
+            "es": "Categoría de premio"
+          }
+        },
+        {
+          "key": "gain",
+          "type": "number",
+          "label": {
+            "en": "Gain (€)",
+            "fr": "Gain (€)",
+            "de": "Gewinn (€)",
+            "es": "Premio (€)"
+          }
+        },
+        {
+          "key": "matched_numbers",
+          "type": "number",
+          "label": {
+            "en": "Matched numbers",
+            "fr": "Bons numéros",
+            "de": "Richtige Zahlen",
+            "es": "Números acertados"
+          }
+        },
+        {
+          "key": "matched_bonus",
+          "type": "number",
+          "label": {
+            "en": "Matched Chance or stars",
+            "fr": "Chance ou étoiles trouvées",
+            "de": "Richtige Chance/Sterne",
+            "es": "Chance o estrellas acertadas"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "get_results",
+      "label": {
+        "en": "Read the FDJ results",
+        "fr": "Lire les résultats FDJ",
+        "de": "FDJ-Ergebnisse lesen",
+        "es": "Leer los resultados FDJ"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Read the last draw and the next jackpot of a game, for the next actions.",
+        "fr": "Lit le dernier tirage et le prochain jackpot d'un jeu, pour les actions suivantes.",
+        "de": "Liest die letzte Ziehung und den nächsten Jackpot eines Spiels für die folgenden Aktionen.",
+        "es": "Lee el último sorteo y el próximo bote de un juego para las acciones siguientes."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
-          "key": "device",
+          "key": "game",
           "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Game",
+            "fr": "Jeu",
+            "de": "Spiel",
+            "es": "Juego"
+          },
+          "required": true,
+          "default": "loto",
+          "options": [
+            {
+              "value": "loto",
+              "label": {
+                "en": "Loto",
+                "fr": "Loto",
+                "de": "Loto",
+                "es": "Loto"
+              }
+            },
+            {
+              "value": "euromillions",
+              "label": {
+                "en": "EuroMillions",
+                "fr": "EuroMillions",
+                "de": "EuroMillions",
+                "es": "EuroMillions"
+              }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "combination",
+          "type": "string",
+          "label": {
+            "en": "Winning combination",
+            "fr": "Combinaison gagnante",
+            "de": "Gewinnzahlen",
+            "es": "Combinación ganadora"
+          }
+        },
+        {
+          "key": "draw_date",
+          "type": "string",
+          "label": {
+            "en": "Draw date",
+            "fr": "Date du tirage",
+            "de": "Ziehungsdatum",
+            "es": "Fecha del sorteo"
+          }
+        },
+        {
+          "key": "jackpot_winners",
+          "type": "number",
+          "label": {
+            "en": "Jackpot winners",
+            "fr": "Gagnants du jackpot",
+            "de": "Jackpot-Gewinner",
+            "es": "Ganadores del bote"
+          }
+        },
+        {
+          "key": "next_draw_date",
+          "type": "string",
+          "label": {
+            "en": "Next draw",
+            "fr": "Prochain tirage",
+            "de": "Nächste Ziehung",
+            "es": "Próximo sorteo"
+          }
+        },
+        {
+          "key": "next_jackpot",
+          "type": "number",
+          "label": {
+            "en": "Next jackpot (€)",
+            "fr": "Prochain jackpot (€)",
+            "de": "Nächster Jackpot (€)",
+            "es": "Próximo bote (€)"
+          }
+        },
+        {
+          "key": "grid_rank",
+          "type": "string",
+          "label": {
+            "en": "My grid rank",
+            "fr": "Rang de ma grille",
+            "de": "Rang meines Tipps",
+            "es": "Categoría de mi boleto"
+          }
+        },
+        {
+          "key": "grid_gain",
+          "type": "number",
+          "label": {
+            "en": "My grid gain (€)",
+            "fr": "Gain de ma grille (€)",
+            "de": "Gewinn meines Tipps (€)",
+            "es": "Premio de mi boleto (€)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "check_grid",
+      "label": {
+        "en": "Check a grid",
+        "fr": "Vérifier une grille",
+        "de": "Tipp prüfen",
+        "es": "Comprobar un boleto"
+      },
+      "description": {
+        "en": "Check a grid against the last draw of a game.",
+        "fr": "Vérifie une grille par rapport au dernier tirage d'un jeu.",
+        "de": "Prüft einen Tipp gegen die letzte Ziehung eines Spiels.",
+        "es": "Comprueba un boleto con el último sorteo de un juego."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "game",
+          "type": "select",
+          "label": {
+            "en": "Game",
+            "fr": "Jeu",
+            "de": "Spiel",
+            "es": "Juego"
+          },
+          "required": true,
+          "default": "loto",
+          "options": [
+            {
+              "value": "loto",
+              "label": {
+                "en": "Loto",
+                "fr": "Loto",
+                "de": "Loto",
+                "es": "Loto"
+              }
+            },
+            {
+              "value": "euromillions",
+              "label": {
+                "en": "EuroMillions",
+                "fr": "EuroMillions",
+                "de": "EuroMillions",
+                "es": "EuroMillions"
+              }
+            }
+          ]
+        },
+        {
+          "key": "grid",
+          "type": "string",
+          "label": {
+            "en": "Grid",
+            "fr": "Grille",
+            "de": "Tipp",
+            "es": "Boleto"
+          },
+          "description": {
+            "en": "The numbers, then \"+\" and the Chance number or the stars.",
+            "fr": "Les numéros, puis « + » et le numéro Chance ou les étoiles.",
+            "de": "Die Zahlen, dann „+“ und die Chance-Zahl oder die Sterne.",
+            "es": "Los números, luego «+» y el número Chance o las estrellas."
+          },
+          "placeholder": {
+            "en": "e.g. 3 5 20 28 31 + 9",
+            "fr": "ex. 3 5 20 28 31 + 9",
+            "de": "z. B. 3 5 20 28 31 + 9",
+            "es": "p. ej. 3 5 20 28 31 + 9"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "won",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Won",
+            "fr": "Gagnante",
+            "de": "Gewonnen",
+            "es": "Premiado"
+          }
+        },
+        {
+          "key": "rank",
+          "type": "string",
+          "label": {
+            "en": "Prize rank",
+            "fr": "Rang de gain",
+            "de": "Gewinnrang",
+            "es": "Categoría de premio"
+          }
+        },
+        {
+          "key": "gain",
+          "type": "number",
+          "label": {
+            "en": "Gain (€)",
+            "fr": "Gain (€)",
+            "de": "Gewinn (€)",
+            "es": "Premio (€)"
+          }
+        },
+        {
+          "key": "matched_numbers",
+          "type": "number",
+          "label": {
+            "en": "Matched numbers",
+            "fr": "Bons numéros",
+            "de": "Richtige Zahlen",
+            "es": "Números acertados"
+          }
+        },
+        {
+          "key": "matched_bonus",
+          "type": "number",
+          "label": {
+            "en": "Matched Chance or stars",
+            "fr": "Chance ou étoiles trouvées",
+            "de": "Richtige Chance/Sterne",
+            "es": "Chance o estrellas acertadas"
+          }
+        },
+        {
+          "key": "draw_date",
+          "type": "string",
+          "label": {
+            "en": "Draw date",
+            "fr": "Date du tirage",
+            "de": "Ziehungsdatum",
+            "es": "Fecha del sorteo"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "draw_results",
+      "label": {
+        "en": "FDJ draw results",
+        "fr": "Résultats FDJ",
+        "de": "FDJ-Ergebnisse",
+        "es": "Resultados FDJ"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Last draw, prizes by rank, next draw and jackpot, and how your grid did.",
+        "fr": "Dernier tirage, gains par rang, prochain tirage et jackpot, et le résultat de votre grille.",
+        "de": "Letzte Ziehung, Quoten je Rang, nächste Ziehung und Jackpot, und das Ergebnis Ihres Tipps.",
+        "es": "Último sorteo, premios por categoría, próximo sorteo y bote, y el resultado de su boleto."
+      },
+      "icon": "award",
+      "action_timeout_seconds": 30,
+      "settings": [
+        {
+          "key": "game",
+          "type": "select",
+          "label": {
+            "en": "Game",
+            "fr": "Jeu",
+            "de": "Spiel",
+            "es": "Juego"
+          },
+          "required": true,
+          "default": "loto",
+          "options": [
+            {
+              "value": "loto",
+              "label": {
+                "en": "Loto",
+                "fr": "Loto",
+                "de": "Loto",
+                "es": "Loto"
+              }
+            },
+            {
+              "value": "euromillions",
+              "label": {
+                "en": "EuroMillions",
+                "fr": "EuroMillions",
+                "de": "EuroMillions",
+                "es": "EuroMillions"
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }
