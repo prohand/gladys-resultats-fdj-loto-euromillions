@@ -7,7 +7,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { DEVICE_BLUEPRINTS, SCENE_TRIGGER_KEYS } from '../src/devices/index.js';
+import { SCENE_TRIGGER_KEYS } from '../src/devices/index.js';
+import { ACTIONS } from '../src/actions.js';
+import { GAME_LIST } from '../src/games.js';
+import { LANGUAGES } from '../src/format.js';
 import { SCENE_ACTIONS } from '../src/scenes.js';
 import { WIDGETS } from '../src/widgets.js';
 import { DEFAULT_CONFIG } from '../src/config.js';
@@ -29,15 +32,13 @@ const allFields = [
   ...(manifest.widgets ?? []).flatMap((widget) => widget.settings ?? []),
 ];
 
-// Actions registered outside the blueprints (see index.js).
-const REGISTRY_LEVEL_ACTIONS = ['identify'];
-
 // Manifest fields older Gladys releases reject as unknown, with the first
 // release accepting them. The store validator refuses a manifest whose
 // `gladys_version` minimum is lower: these tests catch it before a release.
 const CAPABILITY_FIELDS = ['scene_triggers', 'scene_actions', 'widgets'];
 const CAPABILITY_MIN_GLADYS_VERSION = [5, 1, 0];
 const CATEGORIES_MIN_GLADYS_VERSION = [4, 86, 0];
+const COUNTRIES_MIN_GLADYS_VERSION = [5, 3, 0];
 
 const keysOf = (list) => (list ?? []).map((entry) => entry.key);
 
@@ -57,13 +58,61 @@ function isAtLeast(version, required) {
   return true;
 }
 
-test('every manifest action has a registered handler', () => {
-  const handled = new Set([
-    ...DEVICE_BLUEPRINTS.flatMap((bp) => Object.keys(bp.actions ?? {})),
-    ...REGISTRY_LEVEL_ACTIONS,
-  ]);
-  for (const action of manifest.actions ?? []) {
-    assert.ok(handled.has(action.key), `manifest action "${action.key}" has no handler`);
+test('every manifest action has a registered handler, and vice versa', () => {
+  const declared = keysOf(manifest.actions);
+  for (const key of declared) {
+    assert.equal(typeof ACTIONS[key], 'function', `manifest action "${key}" has no handler`);
+  }
+  for (const key of Object.keys(ACTIONS)) {
+    assert.ok(declared.includes(key), `handler "${key}" is not declared in actions`);
+  }
+});
+
+test('the integration reads an online service, only in France', () => {
+  // The FDJ results API is a cloud service: nothing on the home network.
+  assert.deepEqual(manifest.transports, ['cloud']);
+  // The FDJ is the French national lottery operator.
+  assert.deepEqual(manifest.countries, ['FR']);
+  assert.ok(
+    isAtLeast(minGladysVersion(), COUNTRIES_MIN_GLADYS_VERSION),
+    `countries requires gladys_version >= 5.3.0, got "${manifest.gladys_version}"`,
+  );
+});
+
+test('every text of the manifest is written in English, French, German and Spanish', () => {
+  // Walk the whole manifest: a multi-language object is any object with an
+  // `en` key holding a string.
+  const missing = [];
+  const walk = (value, path) => {
+    if (Array.isArray(value)) {
+      value.forEach((item, index) => walk(item, `${path}[${index}]`));
+    } else if (value && typeof value === 'object') {
+      if (typeof value.en === 'string') {
+        for (const language of LANGUAGES) {
+          if (typeof value[language] !== 'string' || value[language].length === 0) {
+            missing.push(`${path}.${language}`);
+          }
+        }
+        return;
+      }
+      for (const [key, child] of Object.entries(value)) {
+        walk(child, `${path}.${key}`);
+      }
+    }
+  };
+  walk(manifest, 'manifest');
+  assert.deepEqual(missing, []);
+});
+
+test('the game selects offer exactly the games the code knows', () => {
+  const gameKeys = GAME_LIST.map((game) => game.key);
+  const gameFields = allFields.filter((field) => field.key === 'game');
+  assert.ok(gameFields.length > 0);
+  for (const field of gameFields) {
+    assert.deepEqual(
+      field.options.map((option) => option.value),
+      gameKeys,
+    );
   }
 });
 
@@ -82,7 +131,7 @@ test('declaring catalog categories requires Gladys >= 4.86.0', () => {
 
 test('declaring scene triggers, scene actions or widgets requires Gladys >= 5.1.0', () => {
   const declared = CAPABILITY_FIELDS.filter((field) => manifest[field] !== undefined);
-  assert.ok(declared.length > 0, 'the template demonstrates the capability fields');
+  assert.ok(declared.length > 0, 'the integration declares capability fields');
   assert.ok(
     isAtLeast(minGladysVersion(), CAPABILITY_MIN_GLADYS_VERSION),
     `${declared.join(', ')} requires gladys_version >= 5.1.0, got "${manifest.gladys_version}"`,
@@ -135,7 +184,7 @@ test('config_schema defaults stay consistent with DEFAULT_CONFIG', () => {
 
 test('section fields are purely presentational', () => {
   const sections = manifest.config_schema.filter((f) => f.type === 'section');
-  assert.ok(sections.length > 0, 'the template demonstrates at least one section block');
+  assert.ok(sections.length > 0, 'the configuration opens with a section block');
   for (const section of sections) {
     // A section stores NO value: declaring `required`, `default` or
     // `placeholder` on it rejects the manifest, and its key must never leak
@@ -158,16 +207,11 @@ test('section fields are purely presentational', () => {
   }
 });
 
-test('dynamic selects declare a source and no static options', () => {
-  const dynamicSelects = allFields.filter((f) => f.source !== undefined);
-  assert.ok(dynamicSelects.length > 0, 'the template demonstrates a dynamic select');
-  for (const field of dynamicSelects) {
-    assert.equal(field.source, 'devices', 'the only core-defined source in V1 is "devices"');
-    assert.equal(
-      field.options,
-      undefined,
-      `field "${field.key}": declaring source and options together rejects the manifest`,
-    );
+test('every select declares its options', () => {
+  const selects = allFields.filter((f) => f.type === 'select' || f.type === 'multi_select');
+  assert.ok(selects.length > 0);
+  for (const field of selects) {
+    assert.ok(field.options?.length > 0, `field "${field.key}": options`);
   }
 });
 
@@ -196,7 +240,7 @@ test('the catalog description holds 10 to 100 characters per language', () => {
 test('field placeholders are multi-language objects', () => {
   // Like `label` and `description`: a plain string rejects the manifest.
   const withPlaceholder = allFields.filter((f) => f.placeholder !== undefined);
-  assert.ok(withPlaceholder.length > 0, 'the template demonstrates a placeholder');
+  assert.ok(withPlaceholder.length > 0, 'the grid fields show an example');
   for (const field of withPlaceholder) {
     assert.equal(typeof field.placeholder, 'object', `field "${field.key}": placeholder`);
     assert.ok(field.placeholder.en, `field "${field.key}": placeholder needs an English text`);

@@ -1,0 +1,365 @@
+[
+  {
+    "rolldown": false,
+    "flowdown": false,
+    "results": [
+      {
+        "type": "numeros principaux",
+        "numbers": ["28", "5", "31", "3", "20"]
+      },
+      {
+        "type": "numero chance",
+        "numbers": ["9"]
+      },
+      {
+        "type": "raffle",
+        "numbers": [
+          "P 4156 7207",
+          "F 9429 2187",
+          "P 8448 6650",
+          "N 2968 2935",
+          "L 2313 3094",
+          "E 2824 2372",
+          "C 6666 8847",
+          "R 3521 6550",
+          "K 9602 0567",
+          "L 6917 5956"
+        ]
+      },
+      {
+        "type": "2eme tirage",
+        "numbers": ["5", "17", "34", "40", "43"]
+      },
+      {
+        "type": "joker",
+        "numbers": ["9364002"]
+      }
+    ],
+    "shares": [
+      {
+        "winset_id": 0,
+        "winset_name": "Regular",
+        "prize_levels": [
+          {
+            "promotional": false,
+            "division_id": 1,
+            "division_name": "5 + Chance",
+            "winning_boards": [
+              {
+                "count": 2,
+                "amount": 100000000,
+                "currency": "EUR",
+                "scale": 2
+              },
+              {
+                "count": 0,
+                "amount": 119331742,
+                "currency": "XPF",
+                "scale": 0
+              }
+            ]
+          },
+          {
+            "promotional": false,
+            "division_id": 2,
+            "division_name": "5",
+            "winning_boards": [
+              {
+                "count": 4,
+                "amount": 5773870,
+                "currency": "EUR",
+                "scale": 2
+              },
+              {
+                "count": 0,
+                "amount": 6890059,
+                "currency": "XPF",
+                "scale": 0
+              }
+            ]
+          },
+          {
+            "promotional": false,
+            "division_id": 3,
+            "division_name": "4 + Chance",
+            "winning_boards": [
+              {
+                "count": 75,
+                "amount": 74170,
+                "currency": "EUR",
+                "scale": 2
+              },
+              {
+                "count": 1,
+                "amount": 88508,
+                "currency": "XPF",
+                "scale": 0
+              }
+            ]
+          },
+          {
+            "promotional": false,
+            "division_id": 4,
+            "division_name": "4",
+            "winning_boards": [
+              {
+                "count": 781,
+                "amount": 25990,
+                "currency": "EUR",
+                "scale": 2
+              },
+              {
+                "count": 1,
+                "amount": 31014,
+                "currency": "XPF",
+                "scale": 0
+              }
+            ]
+          },
+          {
+            "promotional": false,
+            "division_id": 5,
+            "division_name": "3 + Chance",
+            "winning_boards": [
+              {
+                "count": 3219,
+                "amount": 3770,
+                "currency": "EUR",
+                "scale": 2
+              },
+              {
+                "count": 3,
+                "amount": 4498,
+                "currency": "XPF",
+                "scale": 0
+              }
+            ]
+          },
+          {
+            "promotional": false,
+            "division_id": 6,
+            "division_name": "3",
+            "winning_boards": [
+              {
+                "count": 29148,
+                "amount": 1490,
+                "currency": "EUR",
+                "scale": 2
+              },
+              {
+                "count": 58,
+                "amount": 1778,
+                "currency": "XPF",
+                "scale": 0
+              }
+            ]
+          },
+          {
+            "promotional": false,
+            "division_id": 7,
+            "division_name": "2 + Chance",
+            "winning_boards": [
+              {
+                "count": 38287,
+                "amount": 880,
+                "currency": "EUR",
+                "scale": 2
+              },
+              {
+                "count": 104,
+                "amount": 1050,
+                "currency": "XPF",
+                "scale": 0
+              }
+            ]
+          },
+          {
+            "promotional": false,
+            "division_id": 8,
+            "division_name": "2",
+            "winning_boards": [
+              {
+                "count": 352368,
+                "amount": 380,
+                "currency": "EUR",
+                "scale": 2
+              },
+              {
+                "count": 903,
+                "amount": 453,
+                "currency": "XPF",
+                "scale": 0
+              }
+            ]
+          },
+          {
+            "promotional": false,
+            "division_id": 9,
+            "division_name": "0/1 + Chance",
+            "winning_boards": [
+              {
+                "count": 439500,
+                "amount": 220,
+                "currency": "EUR",
+                "scale": 2
+              },
+              {
+                "count": 1350,
+                "amount": 275,
+                "currency": "XPF",
+                "scale": 0
+              }
+            ]
+          },
+          {
+            "promotional": false,
+            "division_id": 10,
+            "division_name": "Raffle",
+            "winning_boards": [
+              {
+                "count": 10,
+                "amount": 2000000,
+                "currency": "EUR",
+                "scale": 2
+              },
+              {
+                "count": 0,
+                "amount": 2500000,
+                "currency": "XPF",
+                "scale": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "winset_id": 1,
+        "winset_name": "2nd tirage",
+        "prize_levels": [
+          {
+            "promotional": false,
+            "division_id": 1,
+            "division_name": "5",
+            "winning_boards": [
+              {
+                "count": 1,
+                "amount": 17283200,
+                "currency": "EUR",
+                "scale": 2
+              },
+              {
+                "count": 0,
+                "amount": 20624343,
+                "currency": "XPF",
+                "scale": 0
+              }
+            ]
+          },
+          {
+            "promotional": false,
+            "division_id": 2,
+            "division_name": "4",
+            "winning_boards": [
+              {
+                "count": 230,
+                "amount": 85830,
+                "currency": "EUR",
+                "scale": 2
+              },
+              {
+                "count": 0,
+                "amount": 102422,
+                "currency": "XPF",
+                "scale": 0
+              }
+            ]
+          },
+          {
+            "promotional": false,
+            "division_id": 3,
+            "division_name": "3",
+            "winning_boards": [
+              {
+                "count": 12092,
+                "amount": 4170,
+                "currency": "EUR",
+                "scale": 2
+              },
+              {
+                "count": 57,
+                "amount": 4976,
+                "currency": "XPF",
+                "scale": 0
+              }
+            ]
+          },
+          {
+            "promotional": false,
+            "division_id": 4,
+            "division_name": "2",
+            "winning_boards": [
+              {
+                "count": 186010,
+                "amount": 300,
+                "currency": "EUR",
+                "scale": 2
+              },
+              {
+                "count": 727,
+                "amount": 375,
+                "currency": "XPF",
+                "scale": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "id": "1110",
+    "external_id": "26145",
+    "cycle_number": "1",
+    "game_external_id": "draw-13",
+    "game_version": 0,
+    "cdc": 9745,
+    "wagering_ends_at": "2026-12-05T20:15:00.000+01:00",
+    "theme_id": "0",
+    "planned_at": "2026-12-05T20:55:00.000+01:00",
+    "status": "SHARES_FINALIZED",
+    "processed_at": "2026-12-05T20:21:54.000+01:00",
+    "forcloses_at": "2027-03-06T00:00:00.000+01:00",
+    "guaranteed_amounts": [
+      {
+        "value": 200000000,
+        "currency": "EUR",
+        "scale": 2
+      },
+      {
+        "value": 238663484,
+        "currency": "XPF",
+        "scale": 0
+      }
+    ],
+    "guaranteed_raffle_prizes": [
+      {
+        "count": 10,
+        "amount": 2000000,
+        "currency": "EUR",
+        "scale": 2,
+        "annuity_amount": null,
+        "annuity_period": null,
+        "annuity_duration": null
+      },
+      {
+        "count": 10,
+        "amount": 2500000,
+        "currency": "XPF",
+        "scale": 0,
+        "annuity_amount": null,
+        "annuity_period": null,
+        "annuity_duration": null
+      }
+    ],
+    "type": "1",
+    "is_current": false
+  }
+]

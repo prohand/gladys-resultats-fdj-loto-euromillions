@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="534" viewBox="0 0 800 534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2a6f"/>
+      <stop offset="1" stop-color="#06173f"/>
+    </linearGradient>
+    <radialGradient id="shine" cx="0.35" cy="0.3" r="0.75">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="0.45" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="534" fill="url(#bg)"/>
+
+  <!-- Confetti dots -->
+  <g fill="#ffffff" opacity="0.18">
+    <circle cx="70" cy="60" r="4"/>
+    <circle cx="150" cy="110" r="3"/>
+    <circle cx="720" cy="70" r="5"/>
+    <circle cx="660" cy="130" r="3"/>
+    <circle cx="740" cy="470" r="4"/>
+    <circle cx="60" cy="480" r="5"/>
+    <circle cx="120" cy="420" r="3"/>
+  </g>
+
+  <!-- Five drawn balls -->
+  <g font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-weight="bold" font-size="30" text-anchor="middle">
+    <g transform="translate(160 165)">
+      <circle r="52" fill="#e30613"/>
+      <circle r="52" fill="url(#shine)"/>
+      <circle r="31" fill="#ffffff"/>
+      <text y="11" fill="#0b2a6f">3</text>
+    </g>
+    <g transform="translate(280 135)">
+      <circle r="52" fill="#1e73e8"/>
+      <circle r="52" fill="url(#shine)"/>
+      <circle r="31" fill="#ffffff"/>
+      <text y="11" fill="#0b2a6f">5</text>
+    </g>
+    <g transform="translate(400 120)">
+      <circle r="52" fill="#ffb400"/>
+      <circle r="52" fill="url(#shine)"/>
+      <circle r="31" fill="#ffffff"/>
+      <text y="11" fill="#0b2a6f">20</text>
+    </g>
+    <g transform="translate(520 135)">
+      <circle r="52" fill="#2bb673"/>
+      <circle r="52" fill="url(#shine)"/>
+      <circle r="31" fill="#ffffff"/>
+      <text y="11" fill="#0b2a6f">28</text>
+    </g>
+    <g transform="translate(640 165)">
+      <circle r="52" fill="#e30613"/>
+      <circle r="52" fill="url(#shine)"/>
+      <circle r="31" fill="#ffffff"/>
+      <text y="11" fill="#0b2a6f">31</text>
+    </g>
+  </g>
+
+  <!-- Bonus star -->
+  <g transform="translate(400 268)">
+    <path d="M0 -42 L12 -13 L42 -13 L18 6 L27 36 L0 18 L-27 36 L-18 6 L-42 -13 L-12 -13 Z" fill="#ffd23f" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Title -->
+  <text x="400" y="390" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-weight="bold" font-size="76" fill="#ffffff" text-anchor="middle">Résultats FDJ</text>
+  <text x="400" y="448" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="32" fill="#ffd23f" text-anchor="middle">Loto · EuroMillions</text>
+  <text x="400" y="494" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="22" fill="#c9d6f2" text-anchor="middle">Tirages et gains dans Gladys</text>
+</svg>

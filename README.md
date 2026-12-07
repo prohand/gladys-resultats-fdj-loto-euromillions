@@ -1,12 +1,12 @@
 # Résultats FDJ
 
-Tirages et gains
+Loto and EuroMillions results in Gladys Assistant: last draw, prizes by rank, next draw and jackpot, and a check of your own grid, with scene triggers, scene actions and a dashboard widget.
 
-_Intégration Résultats FDJ (Loto, EuroMillions) pour Gladys Assistant._
+_Les résultats du Loto et d'EuroMillions dans Gladys Assistant : dernier tirage, gains par rang, prochain jackpot et vérification de votre grille._
+
+The results are read from the public FDJ results API that fdj.fr uses (no account, no key). This integration is not affiliated with the FDJ.
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
-
-> Status: in development. Follow the progress in the [issues](https://github.com/prohand/gladys-resultats-fdj-loto-euromillions/issues).
 
 ## Install
 

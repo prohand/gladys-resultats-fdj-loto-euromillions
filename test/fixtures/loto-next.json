@@ -1,0 +1,50 @@
+[
+  {
+    "rolldown": false,
+    "id": "1111",
+    "external_id": "26146",
+    "cycle_number": "1",
+    "game_external_id": "draw-13",
+    "game_version": 0,
+    "cdc": 9747,
+    "wagering_ends_at": "2026-12-07T20:15:00.000+01:00",
+    "theme_id": "0",
+    "planned_at": "2026-12-07T20:55:00.000+01:00",
+    "status": "OPEN",
+    "forcloses_at": "2027-03-08T00:00:00.000+01:00",
+    "guaranteed_amounts": [
+      {
+        "value": 200000000,
+        "currency": "EUR",
+        "scale": 2
+      },
+      {
+        "value": 238663484,
+        "currency": "XPF",
+        "scale": 0
+      }
+    ],
+    "guaranteed_raffle_prizes": [
+      {
+        "count": 10,
+        "amount": 2000000,
+        "currency": "EUR",
+        "scale": 2,
+        "annuity_amount": null,
+        "annuity_period": null,
+        "annuity_duration": null
+      },
+      {
+        "count": 10,
+        "amount": 2500000,
+        "currency": "XPF",
+        "scale": 0,
+        "annuity_amount": null,
+        "annuity_period": null,
+        "annuity_duration": null
+      }
+    ],
+    "type": "1",
+    "is_current": true
+  }
+]
