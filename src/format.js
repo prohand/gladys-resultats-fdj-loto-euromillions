@@ -5,6 +5,8 @@
 // Europe/Paris time zone whatever the time zone of the container.
 // -----------------------------------------------------------------------------
 
+import { dateFormatter } from './dateFormatter.js';
+
 export const DRAW_TIME_ZONE = 'Europe/Paris';
 
 // Languages the integration writes its texts in; anything else reads English.
@@ -16,7 +18,7 @@ const localeOf = (language) => LOCALES[language] ?? LOCALES.en;
 
 function parts(iso) {
   const values = Object.fromEntries(
-    new Intl.DateTimeFormat('en-GB', {
+    dateFormatter('en-GB', {
       timeZone: DRAW_TIME_ZONE,
       year: 'numeric',
       month: '2-digit',
@@ -51,7 +53,7 @@ export function shortDayTime(iso) {
 
 /** "5 déc. 2026" / "5 Dec 2026": a short draw day in the reader's language. */
 export function mediumDay(iso, language) {
-  return new Intl.DateTimeFormat(localeOf(language), {
+  return dateFormatter(localeOf(language), {
     timeZone: DRAW_TIME_ZONE,
     dateStyle: 'medium',
   }).format(new Date(iso));
